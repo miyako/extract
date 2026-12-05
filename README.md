@@ -7,6 +7,12 @@
 # extract
 Tool to extract text from major document formats (namespace: `extract`)
 
+## requirements
+
+* 4D v21 or later
+
+releases are compiled with 4D 21.x and the code uses class features which are not available in earlier versions (`shared` classes since 20 R5, `singleton` classes since 20 R3). loading the component in an older 4D version (e.g. 20 R2) loads type-ahead information but fails at runtime with errors such as `Unknown member method`.
+
 ## supported formats
 
 |format|parser|remarks|
@@ -59,7 +65,7 @@ there are 2 ways to invoke `.getText()`; synchronous and asynchronous.
 **synchronous**: pass a single parameter and receive a collection of results in return.
 
 ```4d
-$texts:=$extract.getText(${file: $file})
+$texts:=$extract.getText({file: $file})
 ```
 
 you can pass a single object or a collection of objects in a single call.
